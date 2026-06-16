@@ -1,0 +1,173 @@
+[Script Info]
+Title: Highlighted Word Subtitles
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,ERODED PERSONAL USE,74,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,113.8,100,0,0,1,7,0,2,80,80,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:00.44,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}WER{\1c&HFFFFFF&} IST AM SCHWERSTEN
+Dialogue: 0,0:00:00.44,0:00:00.60,Default,,0,0,0,,{\blur7}WER {\1c&H0000FF&}IST{\1c&HFFFFFF&} AM SCHWERSTEN
+Dialogue: 0,0:00:00.60,0:00:00.76,Default,,0,0,0,,{\blur7}WER IST {\1c&H0000FF&}AM{\1c&HFFFFFF&} SCHWERSTEN
+Dialogue: 0,0:00:00.76,0:00:01.31,Default,,0,0,0,,{\blur7}WER IST AM {\1c&H0000FF&}SCHWERSTEN{\1c&HFFFFFF&}
+Dialogue: 0,0:00:01.36,0:00:01.50,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}IN{\1c&HFFFFFF&} DEN PODCAST ZU
+Dialogue: 0,0:00:01.50,0:00:01.54,Default,,0,0,0,,{\blur7}IN {\1c&H0000FF&}DEN{\1c&HFFFFFF&} PODCAST ZU
+Dialogue: 0,0:00:01.54,0:00:01.86,Default,,0,0,0,,{\blur7}IN DEN {\1c&H0000FF&}PODCAST{\1c&HFFFFFF&} ZU
+Dialogue: 0,0:00:01.86,0:00:02.11,Default,,0,0,0,,{\blur7}IN DEN PODCAST {\1c&H0000FF&}ZU{\1c&HFFFFFF&}
+Dialogue: 0,0:00:02.16,0:00:03.57,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}HOLEN?{\1c&HFFFFFF&}
+Dialogue: 0,0:00:03.62,0:00:04.82,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}LINKE,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:04.87,0:00:05.86,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}GRÜNE{\1c&HFFFFFF&} UND
+Dialogue: 0,0:00:05.86,0:00:06.28,Default,,0,0,0,,{\blur7}GRÜNE {\1c&H0000FF&}UND{\1c&HFFFFFF&}
+Dialogue: 0,0:00:06.33,0:00:07.32,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}LINKSGERICHTETE{\1c&HFFFFFF&}
+Dialogue: 0,0:00:07.37,0:00:08.01,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}POLITIKER{\1c&HFFFFFF&} UND
+Dialogue: 0,0:00:08.01,0:00:08.11,Default,,0,0,0,,{\blur7}POLITIKER {\1c&H0000FF&}UND{\1c&HFFFFFF&}
+Dialogue: 0,0:00:08.16,0:00:09.38,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}REPRÄSENTANTEN.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:09.43,0:00:09.58,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}NICHT{\1c&HFFFFFF&} OHNE GRUND.
+Dialogue: 0,0:00:09.58,0:00:09.83,Default,,0,0,0,,{\blur7}NICHT {\1c&H0000FF&}OHNE{\1c&HFFFFFF&} GRUND.
+Dialogue: 0,0:00:09.83,0:00:10.30,Default,,0,0,0,,{\blur7}NICHT OHNE {\1c&H0000FF&}GRUND.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:10.35,0:00:10.64,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}GERADE{\1c&HFFFFFF&} LETZTE WOCHE
+Dialogue: 0,0:00:10.64,0:00:11.01,Default,,0,0,0,,{\blur7}GERADE {\1c&H0000FF&}LETZTE{\1c&HFFFFFF&} WOCHE
+Dialogue: 0,0:00:11.01,0:00:11.25,Default,,0,0,0,,{\blur7}GERADE LETZTE {\1c&H0000FF&}WOCHE{\1c&HFFFFFF&}
+Dialogue: 0,0:00:11.30,0:00:11.75,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}HABEN{\1c&HFFFFFF&} GRÜNE, SPD UND
+Dialogue: 0,0:00:11.75,0:00:12.46,Default,,0,0,0,,{\blur7}HABEN {\1c&H0000FF&}GRÜNE,{\1c&HFFFFFF&} SPD UND
+Dialogue: 0,0:00:12.46,0:00:12.91,Default,,0,0,0,,{\blur7}HABEN GRÜNE, {\1c&H0000FF&}SPD{\1c&HFFFFFF&} UND
+Dialogue: 0,0:00:12.91,0:00:13.17,Default,,0,0,0,,{\blur7}HABEN GRÜNE, SPD {\1c&H0000FF&}UND{\1c&HFFFFFF&}
+Dialogue: 0,0:00:13.22,0:00:13.48,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}LINKE{\1c&HFFFFFF&} GEMEINSAM
+Dialogue: 0,0:00:13.48,0:00:14.11,Default,,0,0,0,,{\blur7}LINKE {\1c&H0000FF&}GEMEINSAM{\1c&HFFFFFF&}
+Dialogue: 0,0:00:14.16,0:00:15.25,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}VERKÜNDET,{\1c&HFFFFFF&} DASS SIE
+Dialogue: 0,0:00:15.25,0:00:15.38,Default,,0,0,0,,{\blur7}VERKÜNDET, {\1c&H0000FF&}DASS{\1c&HFFFFFF&} SIE
+Dialogue: 0,0:00:15.38,0:00:15.43,Default,,0,0,0,,{\blur7}VERKÜNDET, DASS {\1c&H0000FF&}SIE{\1c&HFFFFFF&}
+Dialogue: 0,0:00:15.48,0:00:15.66,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}VON{\1c&HFFFFFF&} X VERLASSEN
+Dialogue: 0,0:00:15.66,0:00:16.01,Default,,0,0,0,,{\blur7}VON {\1c&H0000FF&}X{\1c&HFFFFFF&} VERLASSEN
+Dialogue: 0,0:00:16.01,0:00:17.48,Default,,0,0,0,,{\blur7}VON X {\1c&H0000FF&}VERLASSEN{\1c&HFFFFFF&}
+Dialogue: 0,0:00:17.53,0:00:17.71,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}WEGEN{\1c&HFFFFFF&} DESINFORMATION.
+Dialogue: 0,0:00:17.71,0:00:18.59,Default,,0,0,0,,{\blur7}WEGEN {\1c&H0000FF&}DESINFORMATION.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:18.64,0:00:19.05,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}DAS{\1c&HFFFFFF&} IST DOCH WOHL
+Dialogue: 0,0:00:19.05,0:00:19.21,Default,,0,0,0,,{\blur7}DAS {\1c&H0000FF&}IST{\1c&HFFFFFF&} DOCH WOHL
+Dialogue: 0,0:00:19.21,0:00:19.39,Default,,0,0,0,,{\blur7}DAS IST {\1c&H0000FF&}DOCH{\1c&HFFFFFF&} WOHL
+Dialogue: 0,0:00:19.39,0:00:19.59,Default,,0,0,0,,{\blur7}DAS IST DOCH {\1c&H0000FF&}WOHL{\1c&HFFFFFF&}
+Dialogue: 0,0:00:19.64,0:00:19.95,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}KLAR.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:20.00,0:00:20.78,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}WIE{\1c&HFFFFFF&} VIEL MÜHE WIR UNS
+Dialogue: 0,0:00:20.78,0:00:20.96,Default,,0,0,0,,{\blur7}WIE {\1c&H0000FF&}VIEL{\1c&HFFFFFF&} MÜHE WIR UNS
+Dialogue: 0,0:00:20.96,0:00:21.26,Default,,0,0,0,,{\blur7}WIE VIEL {\1c&H0000FF&}MÜHE{\1c&HFFFFFF&} WIR UNS
+Dialogue: 0,0:00:21.26,0:00:21.44,Default,,0,0,0,,{\blur7}WIE VIEL MÜHE {\1c&H0000FF&}WIR{\1c&HFFFFFF&} UNS
+Dialogue: 0,0:00:21.44,0:00:21.46,Default,,0,0,0,,{\blur7}WIE VIEL MÜHE WIR {\1c&H0000FF&}UNS{\1c&HFFFFFF&}
+Dialogue: 0,0:00:21.51,0:00:21.66,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}SCHON{\1c&HFFFFFF&} GEGEBEN HABEN,
+Dialogue: 0,0:00:21.66,0:00:21.92,Default,,0,0,0,,{\blur7}SCHON {\1c&H0000FF&}GEGEBEN{\1c&HFFFFFF&} HABEN,
+Dialogue: 0,0:00:21.92,0:00:22.12,Default,,0,0,0,,{\blur7}SCHON GEGEBEN {\1c&H0000FF&}HABEN,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:22.17,0:00:22.28,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}UM{\1c&HFFFFFF&} JEMANDEN ZU FINDEN
+Dialogue: 0,0:00:22.28,0:00:22.48,Default,,0,0,0,,{\blur7}UM {\1c&H0000FF&}JEMANDEN{\1c&HFFFFFF&} ZU FINDEN
+Dialogue: 0,0:00:22.48,0:00:22.60,Default,,0,0,0,,{\blur7}UM JEMANDEN {\1c&H0000FF&}ZU{\1c&HFFFFFF&} FINDEN
+Dialogue: 0,0:00:22.60,0:00:22.66,Default,,0,0,0,,{\blur7}UM JEMANDEN ZU {\1c&H0000FF&}FINDEN{\1c&HFFFFFF&}
+Dialogue: 0,0:00:22.71,0:00:22.85,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}VON{\1c&HFFFFFF&} DER ANTIFA, DER,
+Dialogue: 0,0:00:22.85,0:00:22.98,Default,,0,0,0,,{\blur7}VON {\1c&H0000FF&}DER{\1c&HFFFFFF&} ANTIFA, DER,
+Dialogue: 0,0:00:22.98,0:00:23.98,Default,,0,0,0,,{\blur7}VON DER {\1c&H0000FF&}ANTIFA,{\1c&HFFFFFF&} DER,
+Dialogue: 0,0:00:23.98,0:00:24.50,Default,,0,0,0,,{\blur7}VON DER ANTIFA, {\1c&H0000FF&}DER,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:24.55,0:00:24.85,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}MICH{\1c&HFFFFFF&} INTERESSIERT DAS
+Dialogue: 0,0:00:24.85,0:00:25.28,Default,,0,0,0,,{\blur7}MICH {\1c&H0000FF&}INTERESSIERT{\1c&HFFFFFF&} DAS
+Dialogue: 0,0:00:25.28,0:00:25.37,Default,,0,0,0,,{\blur7}MICH INTERESSIERT {\1c&H0000FF&}DAS{\1c&HFFFFFF&}
+Dialogue: 0,0:00:25.42,0:00:25.55,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}DOCH.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:25.60,0:00:25.69,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}ICH{\1c&HFFFFFF&} WÜRDE AUCH SAGEN,
+Dialogue: 0,0:00:25.69,0:00:25.82,Default,,0,0,0,,{\blur7}ICH {\1c&H0000FF&}WÜRDE{\1c&HFFFFFF&} AUCH SAGEN,
+Dialogue: 0,0:00:25.82,0:00:26.03,Default,,0,0,0,,{\blur7}ICH WÜRDE {\1c&H0000FF&}AUCH{\1c&HFFFFFF&} SAGEN,
+Dialogue: 0,0:00:26.03,0:00:26.52,Default,,0,0,0,,{\blur7}ICH WÜRDE AUCH {\1c&H0000FF&}SAGEN,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:26.57,0:00:26.60,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}WIE{\1c&HFFFFFF&} HEISST DENN DIESE,
+Dialogue: 0,0:00:26.60,0:00:26.80,Default,,0,0,0,,{\blur7}WIE {\1c&H0000FF&}HEISST{\1c&HFFFFFF&} DENN DIESE,
+Dialogue: 0,0:00:26.80,0:00:26.87,Default,,0,0,0,,{\blur7}WIE HEISST {\1c&H0000FF&}DENN{\1c&HFFFFFF&} DIESE,
+Dialogue: 0,0:00:26.87,0:00:27.16,Default,,0,0,0,,{\blur7}WIE HEISST DENN {\1c&H0000FF&}DIESE,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:27.21,0:00:27.60,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}WAS{\1c&HFFFFFF&} HEISST DIE
+Dialogue: 0,0:00:27.60,0:00:27.73,Default,,0,0,0,,{\blur7}WAS {\1c&H0000FF&}HEISST{\1c&HFFFFFF&} DIE
+Dialogue: 0,0:00:27.73,0:00:27.75,Default,,0,0,0,,{\blur7}WAS HEISST {\1c&H0000FF&}DIE{\1c&HFFFFFF&}
+Dialogue: 0,0:00:27.80,0:00:28.21,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}KOMISCHEN,{\1c&HFFFFFF&} DIE DA DAS
+Dialogue: 0,0:00:28.21,0:00:28.62,Default,,0,0,0,,{\blur7}KOMISCHEN, {\1c&H0000FF&}DIE{\1c&HFFFFFF&} DA DAS
+Dialogue: 0,0:00:28.62,0:00:28.71,Default,,0,0,0,,{\blur7}KOMISCHEN, DIE {\1c&H0000FF&}DA{\1c&HFFFFFF&} DAS
+Dialogue: 0,0:00:28.71,0:00:28.77,Default,,0,0,0,,{\blur7}KOMISCHEN, DIE DA {\1c&H0000FF&}DAS{\1c&HFFFFFF&}
+Dialogue: 0,0:00:28.82,0:00:29.16,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}KRAFTWERK{\1c&HFFFFFF&} IN BERLIN,
+Dialogue: 0,0:00:29.16,0:00:29.28,Default,,0,0,0,,{\blur7}KRAFTWERK {\1c&H0000FF&}IN{\1c&HFFFFFF&} BERLIN,
+Dialogue: 0,0:00:29.28,0:00:30.80,Default,,0,0,0,,{\blur7}KRAFTWERK IN {\1c&H0000FF&}BERLIN,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:30.85,0:00:31.37,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}IST{\1c&HFFFFFF&} DOCH SPANNEND.
+Dialogue: 0,0:00:31.37,0:00:31.51,Default,,0,0,0,,{\blur7}IST {\1c&H0000FF&}DOCH{\1c&HFFFFFF&} SPANNEND.
+Dialogue: 0,0:00:31.51,0:00:32.33,Default,,0,0,0,,{\blur7}IST DOCH {\1c&H0000FF&}SPANNEND.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:32.38,0:00:32.42,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}ALSO{\1c&HFFFFFF&} DA WÜRDE ICH MICH
+Dialogue: 0,0:00:32.42,0:00:32.75,Default,,0,0,0,,{\blur7}ALSO {\1c&H0000FF&}DA{\1c&HFFFFFF&} WÜRDE ICH MICH
+Dialogue: 0,0:00:32.75,0:00:32.92,Default,,0,0,0,,{\blur7}ALSO DA {\1c&H0000FF&}WÜRDE{\1c&HFFFFFF&} ICH MICH
+Dialogue: 0,0:00:32.92,0:00:33.00,Default,,0,0,0,,{\blur7}ALSO DA WÜRDE {\1c&H0000FF&}ICH{\1c&HFFFFFF&} MICH
+Dialogue: 0,0:00:33.00,0:00:33.02,Default,,0,0,0,,{\blur7}ALSO DA WÜRDE ICH {\1c&H0000FF&}MICH{\1c&HFFFFFF&}
+Dialogue: 0,0:00:33.07,0:00:33.39,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}TATSÄCHLICH{\1c&HFFFFFF&} AUCH MIT
+Dialogue: 0,0:00:33.39,0:00:33.53,Default,,0,0,0,,{\blur7}TATSÄCHLICH {\1c&H0000FF&}AUCH{\1c&HFFFFFF&} MIT
+Dialogue: 0,0:00:33.53,0:00:33.66,Default,,0,0,0,,{\blur7}TATSÄCHLICH AUCH {\1c&H0000FF&}MIT{\1c&HFFFFFF&}
+Dialogue: 0,0:00:33.71,0:00:35.55,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}JOURNALISTISCHER{\1c&HFFFFFF&}
+Dialogue: 0,0:00:35.60,0:00:36.60,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}NEUTRALITÄT{\1c&HFFFFFF&} ODER WAS,
+Dialogue: 0,0:00:36.60,0:00:36.70,Default,,0,0,0,,{\blur7}NEUTRALITÄT {\1c&H0000FF&}ODER{\1c&HFFFFFF&} WAS,
+Dialogue: 0,0:00:36.70,0:00:37.59,Default,,0,0,0,,{\blur7}NEUTRALITÄT ODER {\1c&H0000FF&}WAS,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:37.64,0:00:37.79,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}SONDERN{\1c&HFFFFFF&} WÜRDE SAGEN,
+Dialogue: 0,0:00:37.79,0:00:37.97,Default,,0,0,0,,{\blur7}SONDERN {\1c&H0000FF&}WÜRDE{\1c&HFFFFFF&} SAGEN,
+Dialogue: 0,0:00:37.97,0:00:38.16,Default,,0,0,0,,{\blur7}SONDERN WÜRDE {\1c&H0000FF&}SAGEN,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:38.21,0:00:38.32,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}PASS{\1c&HFFFFFF&} AUF, ICH KANN
+Dialogue: 0,0:00:38.32,0:00:38.50,Default,,0,0,0,,{\blur7}PASS {\1c&H0000FF&}AUF,{\1c&HFFFFFF&} ICH KANN
+Dialogue: 0,0:00:38.50,0:00:38.70,Default,,0,0,0,,{\blur7}PASS AUF, {\1c&H0000FF&}ICH{\1c&HFFFFFF&} KANN
+Dialogue: 0,0:00:38.70,0:00:38.80,Default,,0,0,0,,{\blur7}PASS AUF, ICH {\1c&H0000FF&}KANN{\1c&HFFFFFF&}
+Dialogue: 0,0:00:38.85,0:00:39.02,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}DEINE{\1c&HFFFFFF&} ANONYMITÄT
+Dialogue: 0,0:00:39.02,0:00:39.56,Default,,0,0,0,,{\blur7}DEINE {\1c&H0000FF&}ANONYMITÄT{\1c&HFFFFFF&}
+Dialogue: 0,0:00:39.61,0:00:40.02,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}SCHÜTZEN.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:40.07,0:00:40.17,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}FÄNDE{\1c&HFFFFFF&} ICH HALT TOTAL
+Dialogue: 0,0:00:40.17,0:00:40.32,Default,,0,0,0,,{\blur7}FÄNDE {\1c&H0000FF&}ICH{\1c&HFFFFFF&} HALT TOTAL
+Dialogue: 0,0:00:40.32,0:00:40.43,Default,,0,0,0,,{\blur7}FÄNDE ICH {\1c&H0000FF&}HALT{\1c&HFFFFFF&} TOTAL
+Dialogue: 0,0:00:40.43,0:00:40.97,Default,,0,0,0,,{\blur7}FÄNDE ICH HALT {\1c&H0000FF&}TOTAL{\1c&HFFFFFF&}
+Dialogue: 0,0:00:41.02,0:00:42.09,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}SPANNEND.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:42.14,0:00:42.17,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}ES{\1c&HFFFFFF&} KOMMT AUCH
+Dialogue: 0,0:00:42.17,0:00:42.47,Default,,0,0,0,,{\blur7}ES {\1c&H0000FF&}KOMMT{\1c&HFFFFFF&} AUCH
+Dialogue: 0,0:00:42.47,0:00:42.69,Default,,0,0,0,,{\blur7}ES KOMMT {\1c&H0000FF&}AUCH{\1c&HFFFFFF&}
+Dialogue: 0,0:00:42.74,0:00:43.78,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}DEMNÄCHST,{\1c&HFFFFFF&} DER HERR
+Dialogue: 0,0:00:43.78,0:00:43.88,Default,,0,0,0,,{\blur7}DEMNÄCHST, {\1c&H0000FF&}DER{\1c&HFFFFFF&} HERR
+Dialogue: 0,0:00:43.88,0:00:43.98,Default,,0,0,0,,{\blur7}DEMNÄCHST, DER {\1c&H0000FF&}HERR{\1c&HFFFFFF&}
+Dialogue: 0,0:00:44.03,0:00:44.17,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}VON{\1c&HFFFFFF&} AACHEN WAR DA, ES
+Dialogue: 0,0:00:44.17,0:00:44.29,Default,,0,0,0,,{\blur7}VON {\1c&H0000FF&}AACHEN{\1c&HFFFFFF&} WAR DA, ES
+Dialogue: 0,0:00:44.29,0:00:44.46,Default,,0,0,0,,{\blur7}VON AACHEN {\1c&H0000FF&}WAR{\1c&HFFFFFF&} DA, ES
+Dialogue: 0,0:00:44.46,0:00:45.53,Default,,0,0,0,,{\blur7}VON AACHEN WAR {\1c&H0000FF&}DA,{\1c&HFFFFFF&} ES
+Dialogue: 0,0:00:45.53,0:00:45.62,Default,,0,0,0,,{\blur7}VON AACHEN WAR DA, {\1c&H0000FF&}ES{\1c&HFFFFFF&}
+Dialogue: 0,0:00:45.67,0:00:45.79,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}WAREN{\1c&HFFFFFF&} JA DURCHAUS AUCH
+Dialogue: 0,0:00:45.79,0:00:45.96,Default,,0,0,0,,{\blur7}WAREN {\1c&H0000FF&}JA{\1c&HFFFFFF&} DURCHAUS AUCH
+Dialogue: 0,0:00:45.96,0:00:46.11,Default,,0,0,0,,{\blur7}WAREN JA {\1c&H0000FF&}DURCHAUS{\1c&HFFFFFF&} AUCH
+Dialogue: 0,0:00:46.11,0:00:46.55,Default,,0,0,0,,{\blur7}WAREN JA DURCHAUS {\1c&H0000FF&}AUCH{\1c&HFFFFFF&}
+Dialogue: 0,0:00:46.60,0:00:46.82,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}LINKE{\1c&HFFFFFF&} LEUTE DA.
+Dialogue: 0,0:00:46.82,0:00:47.15,Default,,0,0,0,,{\blur7}LINKE {\1c&H0000FF&}LEUTE{\1c&HFFFFFF&} DA.
+Dialogue: 0,0:00:47.15,0:00:47.39,Default,,0,0,0,,{\blur7}LINKE LEUTE {\1c&H0000FF&}DA.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:48.15,0:00:48.65,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}ABER{\1c&HFFFFFF&} DIE IN DEN
+Dialogue: 0,0:00:48.65,0:00:49.29,Default,,0,0,0,,{\blur7}ABER {\1c&H0000FF&}DIE{\1c&HFFFFFF&} IN DEN
+Dialogue: 0,0:00:49.29,0:00:49.50,Default,,0,0,0,,{\blur7}ABER DIE {\1c&H0000FF&}IN{\1c&HFFFFFF&} DEN
+Dialogue: 0,0:00:49.53,0:00:49.79,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}PODCAST{\1c&HFFFFFF&} ZU BRINGEN,
+Dialogue: 0,0:00:49.79,0:00:50.11,Default,,0,0,0,,{\blur7}PODCAST {\1c&H0000FF&}ZU{\1c&HFFFFFF&} BRINGEN,
+Dialogue: 0,0:00:50.11,0:00:50.87,Default,,0,0,0,,{\blur7}PODCAST ZU {\1c&H0000FF&}BRINGEN,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:50.92,0:00:51.02,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}IST{\1c&HFFFFFF&} SEHR, SEHR, SEHR
+Dialogue: 0,0:00:51.02,0:00:51.74,Default,,0,0,0,,{\blur7}IST {\1c&H0000FF&}SEHR,{\1c&HFFFFFF&} SEHR, SEHR
+Dialogue: 0,0:00:51.74,0:00:52.17,Default,,0,0,0,,{\blur7}IST SEHR, {\1c&H0000FF&}SEHR,{\1c&HFFFFFF&} SEHR
+Dialogue: 0,0:00:52.17,0:00:52.41,Default,,0,0,0,,{\blur7}IST SEHR, SEHR, {\1c&H0000FF&}SEHR{\1c&HFFFFFF&}
+Dialogue: 0,0:00:52.46,0:00:53.39,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}SCHWER.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:54.11,0:00:54.14,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}UND{\1c&HFFFFFF&} HÄUFIG IST JA DAS
+Dialogue: 0,0:00:54.14,0:00:55.38,Default,,0,0,0,,{\blur7}UND {\1c&H0000FF&}HÄUFIG{\1c&HFFFFFF&} IST JA DAS
+Dialogue: 0,0:00:55.38,0:00:55.71,Default,,0,0,0,,{\blur7}UND HÄUFIG {\1c&H0000FF&}IST{\1c&HFFFFFF&} JA DAS
+Dialogue: 0,0:00:55.71,0:00:55.84,Default,,0,0,0,,{\blur7}UND HÄUFIG IST {\1c&H0000FF&}JA{\1c&HFFFFFF&} DAS
+Dialogue: 0,0:00:55.84,0:00:55.98,Default,,0,0,0,,{\blur7}UND HÄUFIG IST JA {\1c&H0000FF&}DAS{\1c&HFFFFFF&}
+Dialogue: 0,0:00:56.03,0:00:56.35,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}BILD{\1c&HFFFFFF&} VON DEN...
+Dialogue: 0,0:00:56.35,0:00:56.53,Default,,0,0,0,,{\blur7}BILD {\1c&H0000FF&}VON{\1c&HFFFFFF&} DEN...
+Dialogue: 0,0:00:56.53,0:00:56.70,Default,,0,0,0,,{\blur7}BILD VON {\1c&H0000FF&}DEN...{\1c&HFFFFFF&}
+Dialogue: 0,0:00:56.75,0:00:57.06,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}WARUM{\1c&HFFFFFF&} SOLLTEN DIE AUCH
+Dialogue: 0,0:00:57.06,0:00:57.38,Default,,0,0,0,,{\blur7}WARUM {\1c&H0000FF&}SOLLTEN{\1c&HFFFFFF&} DIE AUCH
+Dialogue: 0,0:00:57.38,0:00:57.50,Default,,0,0,0,,{\blur7}WARUM SOLLTEN {\1c&H0000FF&}DIE{\1c&HFFFFFF&} AUCH
+Dialogue: 0,0:00:57.50,0:00:57.59,Default,,0,0,0,,{\blur7}WARUM SOLLTEN DIE {\1c&H0000FF&}AUCH{\1c&HFFFFFF&}
+Dialogue: 0,0:00:57.64,0:00:57.70,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}IN{\1c&HFFFFFF&} DEN PODCAST KOMMEN?
+Dialogue: 0,0:00:57.70,0:00:57.71,Default,,0,0,0,,{\blur7}IN {\1c&H0000FF&}DEN{\1c&HFFFFFF&} PODCAST KOMMEN?
+Dialogue: 0,0:00:57.71,0:00:58.00,Default,,0,0,0,,{\blur7}IN DEN {\1c&H0000FF&}PODCAST{\1c&HFFFFFF&} KOMMEN?
+Dialogue: 0,0:00:58.00,0:00:58.69,Default,,0,0,0,,{\blur7}IN DEN PODCAST {\1c&H0000FF&}KOMMEN?{\1c&HFFFFFF&}
+Dialogue: 0,0:00:58.74,0:00:58.84,Default,,0,0,0,,{\blur7}{\1c&H0000FF&}DIE{\1c&HFFFFFF&} SIND IM SPIEGEL.
+Dialogue: 0,0:00:58.84,0:00:59.20,Default,,0,0,0,,{\blur7}DIE {\1c&H0000FF&}SIND{\1c&HFFFFFF&} IM SPIEGEL.
+Dialogue: 0,0:00:59.20,0:00:59.56,Default,,0,0,0,,{\blur7}DIE SIND {\1c&H0000FF&}IM{\1c&HFFFFFF&} SPIEGEL.
+Dialogue: 0,0:00:59.56,0:01:00.42,Default,,0,0,0,,{\blur7}DIE SIND IM {\1c&H0000FF&}SPIEGEL.{\1c&HFFFFFF&}

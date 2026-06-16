@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASS Title Command Generator</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/moveable/dist/moveable.min.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "ERODED PERSONAL USE";
+        src: url("../fonts/ERODED PERSONAL USE.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        background: #111;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .app {
+        width: min(1600px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .sidebar,
+      .field,
+      .preview-area {
+        display: grid;
+      }
+
+      .sidebar {
+        gap: 16px;
+        padding: 18px;
+        border-radius: 18px;
+        background: #1b1b1b;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .field {
+        gap: 8px;
+      }
+
+      .preview-area {
+        gap: 12px;
+      }
+
+      label,
+      .info {
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      label {
+        font-size: 13px;
+      }
+
+      .info {
+        font-size: 14px;
+      }
+
+      input,
+      textarea,
+      button {
+        font: inherit;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        outline: none;
+        background: #101010;
+        color: white;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-weight: 800;
+        color: white;
+        background: linear-gradient(135deg, #ff2d75, #7c3cff, #00d4ff);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .title-input {
+        min-height: 120px;
+        line-height: 1.35;
+        white-space: pre-wrap;
+      }
+
+      .command-output {
+        min-height: 260px;
+        font-family: monospace;
+        font-size: 12px;
+        line-height: 1.45;
+        white-space: pre;
+      }
+
+      .canvas {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      }
+
+      .title-box {
+        --font-scale: 1;
+        --letter-spacing: 0px;
+
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 100;
+
+        transform: translate(260px, 360px);
+
+        display: inline-block;
+        width: max-content;
+        height: max-content;
+
+        overflow: visible;
+        user-select: none;
+        touch-action: none;
+
+        background: transparent;
+        border: 1px dashed rgba(255, 255, 255, 0.9);
+        border-radius: 6px;
+      }
+
+      .title-text {
+        display: block;
+        width: max-content;
+        height: max-content;
+        padding: 0;
+
+        font-family:
+          "ERODED PERSONAL USE", "Arial Black", Impact, Arial, Helvetica,
+          sans-serif;
+        font-size: calc(62px * var(--font-scale));
+        line-height: 0.95;
+        font-weight: 700;
+        letter-spacing: calc(var(--letter-spacing) * var(--font-scale));
+        text-align: left;
+        text-transform: uppercase;
+        white-space: pre;
+
+        color: #ff0000;
+
+        /*
+          Keep the browser preview readable, but don't over-stroke the eroded
+          font. Large CSS blur/stroke makes the font holes look much bigger
+          than they do in the ASS/video render.
+        */
+        -webkit-text-stroke: calc(0.22px * var(--font-scale)) #000;
+
+        text-shadow:
+          calc(-1.15px * var(--font-scale)) calc(-1.15px * var(--font-scale)) 0
+            #000,
+          calc(1.15px * var(--font-scale)) calc(-1.15px * var(--font-scale)) 0
+            #000,
+          calc(-1.15px * var(--font-scale)) calc(1.15px * var(--font-scale)) 0
+            #000,
+          calc(1.15px * var(--font-scale)) calc(1.15px * var(--font-scale)) 0
+            #000,
+          calc(-2px * var(--font-scale)) 0 calc(1.75px * var(--font-scale)) #000,
+          calc(2px * var(--font-scale)) 0 calc(1.75px * var(--font-scale)) #000,
+          0 calc(-2px * var(--font-scale)) calc(1.75px * var(--font-scale)) #000,
+          0 calc(2px * var(--font-scale)) calc(1.75px * var(--font-scale)) #000,
+          0 0 calc(5px * var(--font-scale)) #000,
+          0 0 calc(9px * var(--font-scale)) rgba(0, 0, 0, 0.88);
+
+        pointer-events: none;
+      }
+
+      .scale-ball {
+        position: absolute;
+        right: -24px;
+        bottom: -24px;
+        z-index: 2147483647;
+
+        width: 50px;
+        height: 50px;
+
+        border: 3px solid white;
+        border-radius: 50%;
+
+        background: linear-gradient(135deg, #ff2d75, #7c3cff, #00d4ff);
+        box-shadow:
+          0 10px 26px rgba(0, 0, 0, 0.65),
+          0 0 26px rgba(0, 212, 255, 0.75);
+
+        cursor: nwse-resize;
+        touch-action: none;
+      }
+
+      .scale-ball::before {
+        content: "⤢";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+
+        font-size: 22px;
+        font-weight: 900;
+        color: white;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      }
+
+      .moveable-control {
+        width: 14px !important;
+        height: 14px !important;
+        margin-left: -7px !important;
+        margin-top: -7px !important;
+
+        background: white !important;
+        border: 2px solid #111 !important;
+        border-radius: 50% !important;
+
+        box-shadow:
+          0 4px 14px rgba(0, 0, 0, 0.55),
+          0 0 0 4px rgba(255, 255, 255, 0.18) !important;
+      }
+
+      .moveable-line {
+        background: rgba(255, 255, 255, 0.95) !important;
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12) !important;
+      }
+
+      .moveable-control-box {
+        z-index: 90 !important;
+      }
+
+      @media (max-width: 1000px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <div class="field">
+          <label for="titleInput">Title text</label>
+          <textarea id="titleInput" class="title-input" autocomplete="off">
+Mordkomplott an dem Deutschen Volk</textarea
+          >
+        </div>
+
+        <div class="field">
+          <label for="durationInput">Duration in seconds</label>
+          <input
+            id="durationInput"
+            type="number"
+            min="0.1"
+            step="0.1"
+            value="5"
+          />
+        </div>
+
+        <button id="generateButton">Generate FFmpeg command</button>
+
+        <div class="field">
+          <label for="commandOutput">Generated command</label>
+          <textarea
+            id="commandOutput"
+            class="command-output"
+            readonly
+          ></textarea>
+        </div>
+      </aside>
+
+      <section class="preview-area">
+        <div class="info" id="info">
+          Drag the title to move it. Drag the bottom-right ball to scale it. ASS
+          line breaks only happen when the textarea has line breaks.
+        </div>
+
+        <section class="canvas" id="canvas">
+          <div class="title-box" id="titleBox">
+            <div class="title-text" id="titleText">
+              Mordkomplott an dem Deutschen Volk
+            </div>
+
+            <button
+              class="scale-ball"
+              id="scaleBall"
+              aria-label="Scale title"
+            ></button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id)
+
+      const canvas = $("canvas")
+      const titleBox = $("titleBox")
+      const titleText = $("titleText")
+      const scaleBall = $("scaleBall")
+      const info = $("info")
+      const titleInput = $("titleInput")
+      const durationInput = $("durationInput")
+      const generateButton = $("generateButton")
+      const commandOutput = $("commandOutput")
+
+      const OUTPUT_WIDTH = 1920
+      const OUTPUT_HEIGHT = 1080
+
+      const ASS_FONT_NAME = "ERODED PERSONAL USE"
+      const ASS_FONTS_DIR = "../fonts"
+
+      const ASS_SCALE_X = 113.8
+      const ASS_SCALE_Y = 100
+      const ASS_LETTER_SPACING = 0
+
+      const ASS_X_OFFSET = 0
+      const ASS_Y_OFFSET = -47
+
+      const ASS_TEXT_COLOR = "&H000000FF"
+      const ASS_SECONDARY_COLOR = "&H000000FF"
+      const ASS_OUTLINE_COLOR = "&H00000000"
+      const ASS_BACK_COLOR = "&H00000000"
+
+      const ASS_BOLD = 0
+      const ASS_OUTLINE = 13
+      const ASS_SHADOW = 0
+      const ASS_BLUR = 4
+
+      let fontScale = 1
+
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+
+      function escapeAssText(text) {
+        return text
+          .replace(/\r\n/g, "\n")
+          .replace(/\r/g, "\n")
+          .replace(/\n/g, "\\N")
+          .replace(/{/g, "｛")
+          .replace(/}/g, "｝")
+      }
+
+      function assTime(seconds) {
+        const totalCentiseconds = Math.max(0, Math.round(seconds * 100))
+        const cs = totalCentiseconds % 100
+        const totalSeconds = Math.floor(totalCentiseconds / 100)
+        const s = totalSeconds % 60
+        const totalMinutes = Math.floor(totalSeconds / 60)
+        const m = totalMinutes % 60
+        const h = Math.floor(totalMinutes / 60)
+
+        return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(cs).padStart(2, "0")}`
+      }
+
+      function getDuration() {
+        return Math.max(0.1, Number(durationInput.value || 5))
+      }
+
+      function getAssPlacement() {
+        const canvasRect = canvas.getBoundingClientRect()
+        const boxRect = titleBox.getBoundingClientRect()
+        const textStyle = getComputedStyle(titleText)
+
+        const scaleX = OUTPUT_WIDTH / canvasRect.width
+        const scaleY = OUTPUT_HEIGHT / canvasRect.height
+
+        const left = (boxRect.left - canvasRect.left) * scaleX
+        const top = (boxRect.top - canvasRect.top) * scaleY
+        const fontSize = parseFloat(textStyle.fontSize) * scaleY
+
+        return {
+          x: Math.round(left) + ASS_X_OFFSET,
+          y: Math.round(top) + ASS_Y_OFFSET,
+          fontSize: Math.round(fontSize),
+        }
+      }
+
+      function getAssText() {
+        const rawText = titleInput.value || " "
+        const textStyle = getComputedStyle(titleText)
+
+        const visualText =
+          textStyle.textTransform === "uppercase"
+            ? rawText.toUpperCase()
+            : rawText
+
+        return escapeAssText(visualText)
+      }
+
+      function updateInfo() {
+        const placement = getAssPlacement()
+
+        info.textContent =
+          `x: ${placement.x} · ` +
+          `y: ${placement.y} · ` +
+          `text width: ${Math.round(titleBox.offsetWidth)} · ` +
+          `text height: ${Math.round(titleBox.offsetHeight)} · ` +
+          `font scale: ${fontScale.toFixed(2)}x`
+      }
+
+      function setFontScale(value) {
+        fontScale = clamp(value, 0.35, 4)
+        titleBox.style.setProperty("--font-scale", fontScale)
+
+        updateInfo()
+        moveable.updateRect()
+      }
+
+      function syncTitleText() {
+        titleText.textContent = titleInput.value || " "
+
+        updateInfo()
+        moveable.updateRect()
+      }
+
+      function buildAssFile() {
+        const duration = getDuration()
+        const placement = getAssPlacement()
+
+        return `[Script Info]
+ScriptType: v4.00+
+PlayResX: ${OUTPUT_WIDTH}
+PlayResY: ${OUTPUT_HEIGHT}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,${ASS_FONT_NAME},${placement.fontSize},${ASS_TEXT_COLOR},${ASS_SECONDARY_COLOR},${ASS_OUTLINE_COLOR},${ASS_BACK_COLOR},${ASS_BOLD},0,0,0,100,100,0,0,1,${ASS_OUTLINE},${ASS_SHADOW},7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,${assTime(0)},${assTime(duration)},Title,,0,0,0,,{\\an7\\q2\\pos(${placement.x},${placement.y})\\fscx${ASS_SCALE_X}\\fscy${ASS_SCALE_Y}\\fsp${ASS_LETTER_SPACING}\\1c${ASS_TEXT_COLOR}\\3c${ASS_OUTLINE_COLOR}\\4c${ASS_BACK_COLOR}\\bord${ASS_OUTLINE}\\blur${ASS_BLUR}\\shad${ASS_SHADOW}}${getAssText()}
+`
+      }
+
+      function buildCommand() {
+        const duration = getDuration()
+
+        return `cat > title.ass <<'ASS'
+${buildAssFile()}ASS
+
+ffmpeg -y \\
+  -f lavfi \\
+  -i color=c=white:s=${OUTPUT_WIDTH}x${OUTPUT_HEIGHT}:r=30:d=${duration} \\
+  -vf "ass=title.ass:fontsdir=${ASS_FONTS_DIR}" \\
+  -c:v libx264 \\
+  -crf 18 \\
+  -preset medium \\
+  -pix_fmt yuv420p \\
+  title-output.mp4`
+      }
+
+      const moveable = new Moveable(canvas, {
+        target: titleBox,
+        container: canvas,
+
+        draggable: true,
+        resizable: false,
+        scalable: false,
+        rotatable: false,
+
+        origin: false,
+        throttleDrag: 0,
+
+        linePadding: 10,
+        controlPadding: 10,
+        displayAroundControls: true,
+      })
+
+      moveable.on("drag", (event) => {
+        event.target.style.transform = event.transform
+        updateInfo()
+      })
+
+      titleInput.addEventListener("input", syncTitleText)
+
+      generateButton.addEventListener("click", async () => {
+        if (document.fonts?.ready) {
+          await document.fonts.ready
+        }
+
+        commandOutput.value = buildCommand()
+
+        try {
+          await navigator.clipboard.writeText(commandOutput.value)
+        } catch {
+          // Textarea still contains the command.
+        }
+      })
+
+      scaleBall.addEventListener("pointerdown", (event) => {
+        event.preventDefault()
+        event.stopPropagation()
+
+        scaleBall.setPointerCapture(event.pointerId)
+
+        const startX = event.clientX
+        const startY = event.clientY
+        const startFontScale = fontScale
+
+        function onPointerMove(moveEvent) {
+          const dx = moveEvent.clientX - startX
+          const dy = moveEvent.clientY - startY
+          const dragAmount = Math.max(dx, dy)
+          const factor = clamp(1 + dragAmount / 260, 0.25, 4)
+
+          setFontScale(startFontScale * factor)
+        }
+
+        function onPointerUp(upEvent) {
+          scaleBall.releasePointerCapture(upEvent.pointerId)
+          window.removeEventListener("pointermove", onPointerMove)
+          window.removeEventListener("pointerup", onPointerUp)
+
+          moveable.updateRect()
+          updateInfo()
+        }
+
+        window.addEventListener("pointermove", onPointerMove)
+        window.addEventListener("pointerup", onPointerUp)
+      })
+
+      syncTitleText()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASS Title Command Generator</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "ERODED PERSONAL USE";
+        src: url("../fonts/ERODED PERSONAL USE.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        background: #111;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .app {
+        width: min(1600px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .sidebar,
+      .field,
+      .preview-area {
+        display: grid;
+      }
+
+      .sidebar {
+        gap: 16px;
+        padding: 18px;
+        border-radius: 18px;
+        background: #1b1b1b;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .field {
+        gap: 8px;
+      }
+
+      .preview-area {
+        gap: 12px;
+      }
+
+      label,
+      .info {
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      label {
+        font-size: 13px;
+      }
+
+      .info {
+        font-size: 14px;
+      }
+
+      input,
+      textarea,
+      button {
+        font: inherit;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        outline: none;
+        background: #101010;
+        color: white;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-weight: 800;
+        color: white;
+        background: linear-gradient(135deg, #ff2d75, #7c3cff, #00d4ff);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .title-input {
+        min-height: 120px;
+        line-height: 1.35;
+        white-space: pre-wrap;
+      }
+
+      .command-output {
+        min-height: 360px;
+        font-family: monospace;
+        font-size: 12px;
+        line-height: 1.45;
+        white-space: pre;
+      }
+
+      .canvas {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      }
+
+      .title-box {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 100;
+
+        width: max-content;
+        height: max-content;
+
+        overflow: visible;
+        user-select: none;
+        touch-action: none;
+        cursor: move;
+
+        background: transparent;
+        border: 1px dashed rgba(0, 0, 0, 0.75);
+        border-radius: 6px;
+      }
+
+      .title-text {
+        display: block;
+        width: max-content;
+        height: max-content;
+        padding: 0;
+
+        font-family:
+          "ERODED PERSONAL USE", "Arial Black", Impact, Arial, Helvetica,
+          sans-serif;
+        line-height: 1;
+        font-weight: 400;
+        font-synthesis: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: geometricPrecision;
+        text-align: left;
+        text-transform: uppercase;
+        white-space: pre;
+
+        color: #ff0000;
+
+        /*
+          The app outline is intentionally weaker than the video outline.
+          Browser stroke/shadow affects this eroded font more aggressively than ASS.
+        */
+        -webkit-text-stroke: var(--app-stroke-width) #000;
+
+        text-shadow:
+          calc(var(--app-outline-width) * -1) 0 0 #000,
+          var(--app-outline-width) 0 0 #000,
+          0 calc(var(--app-outline-width) * -1) 0 #000,
+          0 var(--app-outline-width) 0 #000,
+          calc(var(--app-outline-width) * -1)
+            calc(var(--app-outline-width) * -1) 0 #000,
+          var(--app-outline-width) calc(var(--app-outline-width) * -1) 0 #000,
+          calc(var(--app-outline-width) * -1) var(--app-outline-width) 0 #000,
+          var(--app-outline-width) var(--app-outline-width) 0 #000,
+          0 0 var(--app-glow-width) #000;
+
+        pointer-events: none;
+      }
+
+      .scale-ball {
+        position: absolute;
+        right: -19px;
+        bottom: -19px;
+        z-index: 2147483647;
+
+        width: 38px;
+        height: 38px;
+
+        border: 3px solid #111;
+        border-radius: 50%;
+
+        background: white;
+        box-shadow:
+          0 8px 22px rgba(0, 0, 0, 0.45),
+          0 0 0 4px rgba(255, 255, 255, 0.7);
+
+        cursor: nwse-resize;
+        touch-action: none;
+      }
+
+      .scale-ball::before {
+        content: "⤢";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+
+        font-size: 18px;
+        font-weight: 900;
+        color: #111;
+      }
+
+      @media (max-width: 1000px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <div class="field">
+          <label for="titleInput">Title text</label>
+          <textarea id="titleInput" class="title-input" autocomplete="off">
+Mordkomplott an dem Deutschen Volk</textarea
+          >
+        </div>
+
+        <div class="field">
+          <label for="durationInput">Duration in seconds</label>
+          <input
+            id="durationInput"
+            type="number"
+            min="0.1"
+            step="0.1"
+            value="5"
+          />
+        </div>
+
+        <button id="generateButton">Generate FFmpeg command</button>
+
+        <div class="field">
+          <label for="commandOutput">Generated command</label>
+          <textarea
+            id="commandOutput"
+            class="command-output"
+            readonly
+          ></textarea>
+        </div>
+      </aside>
+
+      <section class="preview-area">
+        <div class="info" id="info">
+          Drag the title to move it. Drag the bottom-right ball to scale it.
+        </div>
+
+        <section class="canvas" id="canvas">
+          <div class="title-box" id="titleBox">
+            <div class="title-text" id="titleText">
+              Mordkomplott an dem Deutschen Volk
+            </div>
+
+            <button
+              class="scale-ball"
+              id="scaleBall"
+              aria-label="Scale title"
+            ></button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id)
+
+      const canvas = $("canvas")
+      const titleBox = $("titleBox")
+      const titleText = $("titleText")
+      const scaleBall = $("scaleBall")
+      const info = $("info")
+      const titleInput = $("titleInput")
+      const durationInput = $("durationInput")
+      const generateButton = $("generateButton")
+      const commandOutput = $("commandOutput")
+
+      const OUTPUT_WIDTH = 1920
+      const OUTPUT_HEIGHT = 1080
+
+      const ASS_FONT_NAME = "ERODED PERSONAL USE"
+      const ASS_FONTS_DIR = "../fonts"
+      const ASS_FONT_FILE_URL = "../fonts/ERODED PERSONAL USE.ttf"
+
+      /*
+        CSS/browser font-size is based on the font's EM size.
+        ASS/libass font-size is closer to the font's real vertical metrics.
+
+        We try to read this automatically from the TTF:
+        ASS scale = (hhea.ascender - hhea.descender) / head.unitsPerEm
+
+        If you open this file directly via file:// and the browser blocks fetch(),
+        this falls back to 1. Set this manually if needed.
+      */
+      const ASS_FONT_SIZE_SCALE_FALLBACK = 1
+      const AUTO_READ_FONT_METRICS = true
+
+      const ASS_TEXT_COLOR = "&H000000FF"
+      const ASS_SECONDARY_COLOR = "&H000000FF"
+      const ASS_OUTLINE_COLOR = "&H00000000"
+      const ASS_BACK_COLOR = "&H00000000"
+
+      const ASS_BOLD = 0
+      const ASS_OUTLINE = 13
+      const ASS_SHADOW = 0
+      const ASS_BLUR = 4
+      const ASS_LETTER_SPACING = 0
+
+      const APP_OUTLINE_RATIO = 0.42
+      const APP_STROKE_RATIO = 0.08
+      const APP_GLOW_RATIO = 0.35
+
+      /*
+        One shared logical coordinate system:
+        - app stores x/y/fontSize in 1920x1080 video pixels
+        - browser preview scales those values down visually
+        - ASS uses the same values via PlayResX/PlayResY
+      */
+      const DEFAULT_STATE = {
+        x: 420,
+        y: 560,
+        fontSize: 118,
+      }
+
+      let state = { ...DEFAULT_STATE }
+      let previewScale = 1
+
+      let assFontSizeScale = ASS_FONT_SIZE_SCALE_FALLBACK
+      let fontMetricsInfo = `font metrics: fallback ${ASS_FONT_SIZE_SCALE_FALLBACK.toFixed(3)}`
+      let fontMetricsPromise = null
+
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+
+      function getDuration() {
+        return Math.max(0.1, Number(durationInput.value || 5))
+      }
+
+      function getPreviewScale() {
+        return canvas.clientWidth / OUTPUT_WIDTH
+      }
+
+      function getRawTitleText() {
+        return titleInput.value || " "
+      }
+
+      function getVisualTitleText() {
+        return getRawTitleText().toUpperCase()
+      }
+
+      function getAssFontSize() {
+        return Number((state.fontSize * assFontSizeScale).toFixed(3))
+      }
+
+      function readSfntTag(view, offset) {
+        return String.fromCharCode(
+          view.getUint8(offset),
+          view.getUint8(offset + 1),
+          view.getUint8(offset + 2),
+          view.getUint8(offset + 3),
+        )
+      }
+
+      function getSfntTable(view, wantedTag) {
+        const numTables = view.getUint16(4, false)
+
+        for (let i = 0; i < numTables; i += 1) {
+          const recordOffset = 12 + i * 16
+          const tag = readSfntTag(view, recordOffset)
+
+          if (tag === wantedTag) {
+            return {
+              offset: view.getUint32(recordOffset + 8, false),
+              length: view.getUint32(recordOffset + 12, false),
+            }
+          }
+        }
+
+        return null
+      }
+
+      async function loadFontMetricsScale() {
+        if (!AUTO_READ_FONT_METRICS) {
+          return
+        }
+
+        try {
+          const response = await fetch(ASS_FONT_FILE_URL)
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`)
+          }
+
+          const buffer = await response.arrayBuffer()
+          const view = new DataView(buffer)
+
+          const head = getSfntTable(view, "head")
+          const hhea = getSfntTable(view, "hhea")
+
+          if (!head || !hhea) {
+            throw new Error("missing head/hhea table")
+          }
+
+          const unitsPerEm = view.getUint16(head.offset + 18, false)
+          const ascender = view.getInt16(hhea.offset + 4, false)
+          const descender = view.getInt16(hhea.offset + 6, false)
+
+          const scale = (ascender - descender) / unitsPerEm
+
+          if (!Number.isFinite(scale) || scale <= 0) {
+            throw new Error("invalid font metrics")
+          }
+
+          assFontSizeScale = scale
+          fontMetricsInfo =
+            `font metrics: ${scale.toFixed(3)} ` +
+            `(unitsPerEm ${unitsPerEm}, asc ${ascender}, desc ${descender})`
+        } catch (error) {
+          assFontSizeScale = ASS_FONT_SIZE_SCALE_FALLBACK
+          fontMetricsInfo =
+            `font metrics: fallback ${ASS_FONT_SIZE_SCALE_FALLBACK.toFixed(3)} ` +
+            `(${error.message})`
+        }
+
+        render()
+      }
+
+      function getTextWidth() {
+        return Math.round(titleBox.offsetWidth / previewScale)
+      }
+
+      function getTextHeight() {
+        return Math.round(titleBox.offsetHeight / previewScale)
+      }
+
+      function assTime(seconds) {
+        const totalCentiseconds = Math.max(0, Math.round(seconds * 100))
+        const cs = totalCentiseconds % 100
+        const totalSeconds = Math.floor(totalCentiseconds / 100)
+        const s = totalSeconds % 60
+        const totalMinutes = Math.floor(totalSeconds / 60)
+        const m = totalMinutes % 60
+        const h = Math.floor(totalMinutes / 60)
+
+        return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(
+          2,
+          "0",
+        )}.${String(cs).padStart(2, "0")}`
+      }
+
+      function escapeAssText(text) {
+        return text
+          .replace(/\r\n/g, "\n")
+          .replace(/\r/g, "\n")
+          .replace(/\n/g, "\\N")
+          .replace(/{/g, "｛")
+          .replace(/}/g, "｝")
+      }
+
+      function setTitlePosition(x, y) {
+        state.x = Math.round(x)
+        state.y = Math.round(y)
+        render()
+      }
+
+      function setFontSize(fontSize) {
+        state.fontSize = Math.round(clamp(fontSize, 24, 360))
+        render()
+      }
+
+      function render() {
+        previewScale = getPreviewScale()
+
+        const appOutlineWidth = ASS_OUTLINE * APP_OUTLINE_RATIO * previewScale
+        const appStrokeWidth = ASS_OUTLINE * APP_STROKE_RATIO * previewScale
+        const appGlowWidth = ASS_OUTLINE * APP_GLOW_RATIO * previewScale
+
+        titleText.textContent = getRawTitleText()
+        titleText.style.fontSize = `${state.fontSize * previewScale}px`
+        titleText.style.letterSpacing = `${ASS_LETTER_SPACING * previewScale}px`
+        titleText.style.setProperty(
+          "--app-outline-width",
+          `${appOutlineWidth}px`,
+        )
+        titleText.style.setProperty("--app-stroke-width", `${appStrokeWidth}px`)
+        titleText.style.setProperty("--app-glow-width", `${appGlowWidth}px`)
+
+        titleBox.style.transform = `translate(${state.x * previewScale}px, ${
+          state.y * previewScale
+        }px)`
+
+        updateInfo()
+      }
+
+      function updateInfo() {
+        info.textContent =
+          `x: ${state.x} · ` +
+          `y: ${state.y} · ` +
+          `browser font: ${state.fontSize}px · ` +
+          `ASS font: ${getAssFontSize()}px · ` +
+          `text width: ${getTextWidth()}px · ` +
+          `text height: ${getTextHeight()}px · ` +
+          fontMetricsInfo
+      }
+
+      function makeAssOverride() {
+        return [
+          "{",
+          "\\an7",
+          "\\q2",
+          `\\pos(${state.x},${state.y})`,
+          `\\fsp${ASS_LETTER_SPACING}`,
+          `\\bord${ASS_OUTLINE}`,
+          `\\blur${ASS_BLUR}`,
+          `\\shad${ASS_SHADOW}`,
+          "}",
+        ].join("")
+      }
+
+      function buildAssFile() {
+        const duration = getDuration()
+
+        return `[Script Info]
+ScriptType: v4.00+
+PlayResX: ${OUTPUT_WIDTH}
+PlayResY: ${OUTPUT_HEIGHT}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,${ASS_FONT_NAME},${getAssFontSize()},${ASS_TEXT_COLOR},${ASS_SECONDARY_COLOR},${ASS_OUTLINE_COLOR},${ASS_BACK_COLOR},${ASS_BOLD},0,0,0,100,100,${ASS_LETTER_SPACING},0,1,${ASS_OUTLINE},${ASS_SHADOW},7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,${assTime(0)},${assTime(duration)},Title,,0,0,0,,${makeAssOverride()}${escapeAssText(getVisualTitleText())}
+`
+      }
+
+      function buildCommand() {
+        const duration = getDuration()
+
+        return `cat > title.ass <<'ASS'
+${buildAssFile()}ASS
+
+ffmpeg -y \\
+  -f lavfi \\
+  -i color=c=white:s=${OUTPUT_WIDTH}x${OUTPUT_HEIGHT}:r=30:d=${duration} \\
+  -vf "ass=title.ass:fontsdir=${ASS_FONTS_DIR}" \\
+  -c:v libx264 \\
+  -crf 18 \\
+  -preset medium \\
+  -pix_fmt yuv420p \\
+  title-output.mp4`
+      }
+
+      titleInput.addEventListener("input", render)
+
+      generateButton.addEventListener("click", async () => {
+        if (document.fonts?.ready) {
+          await document.fonts.ready
+        }
+
+        if (fontMetricsPromise) {
+          await fontMetricsPromise
+        }
+
+        commandOutput.value = buildCommand()
+
+        try {
+          await navigator.clipboard.writeText(commandOutput.value)
+        } catch {
+          // Textarea still contains the command.
+        }
+      })
+
+      titleBox.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || event.target === scaleBall) {
+          return
+        }
+
+        event.preventDefault()
+
+        titleBox.setPointerCapture(event.pointerId)
+
+        const startClientX = event.clientX
+        const startClientY = event.clientY
+        const startX = state.x
+        const startY = state.y
+
+        function onPointerMove(moveEvent) {
+          const dx = (moveEvent.clientX - startClientX) / previewScale
+          const dy = (moveEvent.clientY - startClientY) / previewScale
+
+          setTitlePosition(startX + dx, startY + dy)
+        }
+
+        function onPointerUp(upEvent) {
+          titleBox.releasePointerCapture(upEvent.pointerId)
+          window.removeEventListener("pointermove", onPointerMove)
+          window.removeEventListener("pointerup", onPointerUp)
+        }
+
+        window.addEventListener("pointermove", onPointerMove)
+        window.addEventListener("pointerup", onPointerUp)
+      })
+
+      scaleBall.addEventListener("pointerdown", (event) => {
+        event.preventDefault()
+        event.stopPropagation()
+
+        scaleBall.setPointerCapture(event.pointerId)
+
+        const startClientX = event.clientX
+        const startClientY = event.clientY
+        const startFontSize = state.fontSize
+
+        function onPointerMove(moveEvent) {
+          const dx = moveEvent.clientX - startClientX
+          const dy = moveEvent.clientY - startClientY
+          const dragAmount = Math.max(dx, dy)
+          const factor = clamp(1 + dragAmount / 260, 0.25, 4)
+
+          setFontSize(startFontSize * factor)
+        }
+
+        function onPointerUp(upEvent) {
+          scaleBall.releasePointerCapture(upEvent.pointerId)
+          window.removeEventListener("pointermove", onPointerMove)
+          window.removeEventListener("pointerup", onPointerUp)
+        }
+
+        window.addEventListener("pointermove", onPointerMove)
+        window.addEventListener("pointerup", onPointerUp)
+      })
+
+      new ResizeObserver(render).observe(canvas)
+
+      render()
+      fontMetricsPromise = loadFontMetricsScale()
+    </script>
+  </body>
+</html>
